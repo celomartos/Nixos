@@ -28,7 +28,7 @@
     ];
 
     script = ''
-      themeDir="$HOME/.local/share/themes/Graphite-Dark"
+      themeDir="$HOME/.local/share/themes/Monochrome"
 
       if [ -d "$themeDir" ] && [ ! -L "$themeDir" ]; then
         chmod -R u+w "$themeDir"
@@ -37,7 +37,6 @@
       rm -rf "$themeDir"
       mkdir -p "$HOME/.local/share/themes"
 
-      cp -R ${../home/Graphite-Dark} "$themeDir"
       chmod -R u+w "$themeDir"
 
       flatpak override --user \

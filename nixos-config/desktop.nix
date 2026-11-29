@@ -30,24 +30,11 @@
   services.displayManager.regreet = {
     enable = true;
 
-    theme = {
-      name = "Graphite-Dark";
-
-      package = pkgs.runCommand "graphite-dark-theme" { } ''
-        mkdir -p $out/share/themes
-        ln -s ${../home/Graphite-Dark} $out/share/themes/Graphite-Dark
-      '';
-    };
-
     iconTheme = {
       name = "Papirus-Dark";
       package = pkgs.papirus-icon-theme;
     };
 
-    cursorTheme = {
-      name = "graphite-dark";
-      package = pkgs.graphite-cursors;
-    };
   };
 
   services.gnome.gnome-keyring.enable = true;

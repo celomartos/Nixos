@@ -1,8 +1,8 @@
 local terminal = "kitty"
 local menu = "rofi -show drun"
-local menu2 = "caelestia-shell ipc call drawers toggle launcher"
+local menu2 = "dms ipc call spotlight toggle"
 local screenshot = "hyprshot --freeze -m region -o ~/Pictures/Screenshots"
-local quickshell = "(pkill -x .quickshell-wra || pkill -x quickshell) || caelestia-shell"
+local quickshell = "dms systemd restart"
 local waybar = "pkill waybar socat || waybar"
 local cliphist = "rofi -modi clipboard:$HOME/.config/rofi/scripts/cliphist-rofi-img -show clipboard -show-icons"
 local filemanager = "thunar"
@@ -54,19 +54,19 @@ hl.bind(mainMod .. " + 5", hl.dsp.window.move({ workspace = 5 }))
 ---- EXECUTABLES ----
 ------------------------
 
-hl.bind("ALT + ESCAPE", hl.dsp.exec_cmd(menu2))
+--hl.bind("ALT + ESCAPE", hl.dsp.exec_cmd(menu2))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(screenshot))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("bash " .. screenshot_menu))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(quickshell))
 -- hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(waybar)) -- Fallback Waybar
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(cliphist))
+--hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(cliphist))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(filemanager))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(navegador))
 hl.bind("CTRL + SHIFT + N", hl.dsp.exec_cmd(navegador_anonimo))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(discord))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a"))
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(wallpaper_engine))
+--hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(wallpaper_engine))
 
 ------------------------
 ---- MOUSE ----

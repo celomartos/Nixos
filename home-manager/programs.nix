@@ -58,9 +58,7 @@ in
   # ============================================================================
 
   home.file = {
-    ".config/waybar".source = ../home/waybar;
     ".config/mako".source = ../home/mako;
-    ".config/Kvantum/Graphite".source = ../home/Graphite;
 
     # Optional configurations.
     # ".config/hypr".source = ../home/hyprland;
@@ -281,67 +279,67 @@ in
     # Thunar
     # --------------------------------------------------------------------------
 
-    thunar = {
-      name = "Thunar";
-      exec = "thunar %U";
-      noDisplay = true;
-    };
-
-    thunar-bulk-rename = {
-      name = "Thunar Bulk Rename";
-      exec = "thunar --bulk-rename %F";
-      noDisplay = true;
-    };
-
-    thunar-settings = {
-      name = "Thunar Settings";
-      exec = "thunar-settings";
-      noDisplay = true;
-    };
-
-    thunar-volman-settings = {
-      name = "Thunar Volume Manager";
-      exec = "thunar-volman-settings";
-      noDisplay = true;
-    };
-
-    # --------------------------------------------------------------------------
-    # File Roller
-    # --------------------------------------------------------------------------
-
-    "org.gnome.FileRoller" = {
-      name = "File Roller";
-      exec = "file-roller %U";
-      noDisplay = true;
-    };
-
-    # --------------------------------------------------------------------------
-    # GTK4 utilities
-    # --------------------------------------------------------------------------
-
-    "org.gtk.PrintEditor4" = {
-      name = "GTK4 Print Editor";
-      exec = "gtk4-print-editor";
-      noDisplay = true;
-    };
-
-    "org.gtk.Demo4" = {
-      name = "GTK4 Demo";
-      exec = "gtk4-demo";
-      noDisplay = true;
-    };
-
-    "org.gtk.WidgetFactory4" = {
-      name = "GTK4 Widget Factory";
-      exec = "gtk4-widget-factory";
-      noDisplay = true;
-    };
-
-    "org.gtk.gtk4.NodeEditor" = {
-      name = "GTK4 Node Editor";
-      exec = "gtk4-node-editor";
-      noDisplay = true;
-    };
+    # thunar = {
+    #   name = "Thunar";
+    #   exec = "thunar %U";
+    #   noDisplay = true;
+    # };
+    #
+    # thunar-bulk-rename = {
+    #   name = "Thunar Bulk Rename";
+    #   exec = "thunar --bulk-rename %F";
+    #   noDisplay = true;
+    # };
+    #
+    # thunar-settings = {
+    #   name = "Thunar Settings";
+    #   exec = "thunar-settings";
+    #   noDisplay = true;
+    # };
+    #
+    # thunar-volman-settings = {
+    #   name = "Thunar Volume Manager";
+    #   exec = "thunar-volman-settings";
+    #   noDisplay = true;
+    # };
+    #
+    # # --------------------------------------------------------------------------
+    # # File Roller
+    # # --------------------------------------------------------------------------
+    #
+    # "org.gnome.FileRoller" = {
+    #   name = "File Roller";
+    #   exec = "file-roller %U";
+    #   noDisplay = true;
+    # };
+    #
+    # # --------------------------------------------------------------------------
+    # # GTK4 utilities
+    # # --------------------------------------------------------------------------
+    #
+    # "org.gtk.PrintEditor4" = {
+    #   name = "GTK4 Print Editor";
+    #   exec = "gtk4-print-editor";
+    #   noDisplay = true;
+    # };
+    #
+    # "org.gtk.Demo4" = {
+    #   name = "GTK4 Demo";
+    #   exec = "gtk4-demo";
+    #   noDisplay = true;
+    # };
+    #
+    # "org.gtk.WidgetFactory4" = {
+    #   name = "GTK4 Widget Factory";
+    #   exec = "gtk4-widget-factory";
+    #   noDisplay = true;
+    # };
+    #
+    # "org.gtk.gtk4.NodeEditor" = {
+    #   name = "GTK4 Node Editor";
+    #   exec = "gtk4-node-editor";
+    #   noDisplay = true;
+    # };
 
     # --------------------------------------------------------------------------
     # Neovim
@@ -383,7 +381,7 @@ in
       genericName = "Image Viewer";
       exec = "qview %F";
       terminal = false;
-      noDisplay = true;
+      noDisplay = false;
       type = "Application";
 
       categories = [
@@ -402,7 +400,7 @@ in
       name = "Kitty";
       genericName = "Terminal Emulator";
       exec = "kitty";
-      noDisplay = true;
+      noDisplay = false;
       terminal = false;
 
       categories = [

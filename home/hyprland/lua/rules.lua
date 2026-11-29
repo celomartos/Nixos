@@ -11,57 +11,9 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-	match = {
-		namespace = "quickshell-app-launcher",
-	},
-	animation = "popin 92%",
-})
-
-hl.layer_rule({
 	match = { namespace = "rofi" },
 	blur = true,
 	ignore_alpha = 0.5,
-})
-
--- 1. Regra da camada: aplica o zoom (popin) e o esmaecimento (fade) ao seu launcher
-hl.layer_rule({
-	match = {
-		namespace = "quickshell-app-launcher",
-	},
-	-- Um popin com uma porcentagem menor (ex: 80%) cria um efeito de zoom mais perceptível
-	animation = "popin 80%",
-})
-
-hl.layer_rule({
-	match = {
-		namespace = "quickshell-app-launcher",
-	},
-	blur = true,
-	ignore_alpha = 0.5,
-})
-
--- 2. (Opcional, mas recomendado) Regra separada para garantir o fade
-hl.layer_rule({
-	match = {
-		namespace = "quickshell-app-launcher",
-	},
-	animation = "fade",
-})
-
--- 3. Animação global para camadas, definindo uma curva de aceleração suave
--- A curva "easeOutQuint" é uma ótima opção para simular a desaceleração do macOS
-hl.animation({
-	leaf = "layersIn", -- Animação de abertura da camada
-	enabled = true,
-	speed = 3, -- Velocidade em decissegundos (3 = 300ms)
-	bezier = "easeOutQuint", -- Curva de desaceleração suave
-})
-
-hl.animation({
-	leaf = "layersOut", -- Animação de fechamento da camada
-	enabled = true,
-	speed = 3,
-	bezier = "easeOutQuint", -- Ou uma curva de aceleração para o fechamento
 })
 
 -- Hyprshot: desativa animação da camada de congelamento
@@ -201,3 +153,26 @@ hl.window_rule({
 	match = { class = "^steam_app_.*" },
 	immediate = true,
 })
+
+-- Opacity for inactive windows
+hl.window_rule({ match = { float = false, focus = false }, opacity = "0.9 0.9" })
+
+-- GNOME apps
+hl.window_rule({ match = { class = "^(org\\.gnome\\.)" }, border_size = 0, rounding = 12 })
+
+-- Terminal apps - no borders
+hl.window_rule({ match = { class = "^(org\\.wezfurlong\\.wezterm)$" }, border_size = 0 })
+hl.window_rule({ match = { class = "^(Alacritty)$" }, border_size = 0 })
+hl.window_rule({ match = { class = "^(zen)$" }, border_size = 0 })
+hl.window_rule({ match = { class = "^(com\\.mitchellh\\.ghostty)$" }, border_size = 0 })
+hl.window_rule({ match = { class = "^(kitty)$" }, border_size = 0 })
+
+-- Floating windows
+hl.window_rule({ match = { class = "^(gnome-calculator)$" }, float = true })
+
+hl.window_rule({ match = { class = "^(blueman-manager)$" }, float = true })
+
+hl.window_rule({ match = { class = "^(org\\.gnome\\.Nautilus)$" }, float = true })
+
+-- Open DMS windows as floating by default (optional — DMS can manage this for you)
+hl.window_rule({ match = { class = "^(dev\\.duxlabs\\.shell)$" }, float = true })

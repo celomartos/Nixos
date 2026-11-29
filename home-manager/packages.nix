@@ -89,10 +89,12 @@
       hyprcursor
       hyprpolkitagent
       rofi
-      waybar
-      quickshell
-      mako
       caelestia-shell
+      dux-shell
+      quickshell
+      matugen
+      cups-pk-helper
+      dux-search
 
       # Clipboard and input.
       cliphist
@@ -102,7 +104,6 @@
 
       # Wallpaper management.
       awww
-      waypaper
       linux-wallpaperengine
 
       # Hyprland utilities.
