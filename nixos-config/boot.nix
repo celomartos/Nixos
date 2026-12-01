@@ -32,7 +32,7 @@
       "vm.page-cluster" = 1;
       "kernel.nmi_watchdog" = 0;
       "net.core.netdev_max_backlog" = 4096;
-      "vm.vfs_cache_pressure" = 50;
+      "vm.vfs_cache_pressure" = 100;
     };
   };
 }

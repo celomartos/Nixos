@@ -17,40 +17,6 @@
     };
   };
 
-  # Graphite theme for Flatpaks
-  systemd.user.services.flatpak-graphite-theme = {
-    description = "Configurar tema Graphite nos Flatpaks";
-    wantedBy = [ "default.target" ];
-
-    path = with pkgs; [
-      coreutils
-      flatpak
-    ];
-
-    script = ''
-      themeDir="$HOME/.local/share/themes/Monochrome"
-
-      if [ -d "$themeDir" ] && [ ! -L "$themeDir" ]; then
-        chmod -R u+w "$themeDir"
-      fi
-
-      rm -rf "$themeDir"
-      mkdir -p "$HOME/.local/share/themes"
-
-      chmod -R u+w "$themeDir"
-
-      flatpak override --user \
-        --filesystem=$HOME/.themes:ro \
-        --filesystem=xdg-data/themes:ro \
-        --filesystem=xdg-config/Kvantum:ro \
-        --env=GTK_THEME=Graphite-Dark \
-        --env=QT_STYLE_OVERRIDE=kvantum \
-        --env=TZ=America/Sao_Paulo
-    '';
-
-    serviceConfig.Type = "oneshot";
-  };
-
   # Bottles Libadwaita colors
   systemd.user.services.bottles-graphite-css =
     let

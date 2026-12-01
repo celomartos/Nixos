@@ -1,3 +1,4 @@
+--cursor
 hl.env("XCURSOR_THEME", "graphite-dark")
 hl.env("XCURSOR_SIZE", "24")
 

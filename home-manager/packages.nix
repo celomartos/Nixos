@@ -93,7 +93,6 @@
       dux-shell
       quickshell
       matugen
-      cups-pk-helper
       dux-search
 
       # Clipboard and input.
