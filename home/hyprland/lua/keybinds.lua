@@ -1,10 +1,6 @@
 local terminal = "kitty"
-local menu = "rofi -show drun"
-local menu2 = "dms ipc call spotlight toggle"
 local screenshot = "hyprshot --freeze -m region -o ~/Pictures/Screenshots"
 local quickshell = "dms systemd restart"
-local waybar = "pkill waybar socat || waybar"
-local cliphist = "rofi -modi clipboard:$HOME/.config/rofi/scripts/cliphist-rofi-img -show clipboard -show-icons"
 local filemanager = "thunar"
 local navegador = "brave-origin"
 local navegador_anonimo = "brave-origin --incognito"
@@ -12,6 +8,10 @@ local discord = "flatpak run com.discordapp.Discord"
 local screenshot_menu = os.getenv("HOME") .. "/.config/rofi/scripts/screenshotmenu.sh"
 local wallpaper_engine =
 	"pkill -x linux-wallpaper || linux-wallpaperengine --screen-root HDMI-A-1 --bg 3207947548 --scaling fill --layer background --fullscreen-pause-only-active --silent --fps 30"
+
+local menu = "dms ipc call spotlight open"
+local clipboard = "dms ipc call clipboard open"
+local powermenu = "dms ipc call powermenu toggle"
 
 local mainMod = "SUPER"
 local configHome = os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")
@@ -54,19 +54,19 @@ hl.bind(mainMod .. " + 5", hl.dsp.window.move({ workspace = 5 }))
 ---- EXECUTABLES ----
 ------------------------
 
---hl.bind("ALT + ESCAPE", hl.dsp.exec_cmd(menu2))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(screenshot))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("bash " .. screenshot_menu))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(quickshell))
--- hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(waybar)) -- Fallback Waybar
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
---hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(cliphist))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(filemanager))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(navegador))
 hl.bind("CTRL + SHIFT + N", hl.dsp.exec_cmd(navegador_anonimo))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(discord))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("kitty -e btop"))
+hl.bind("ALT + Escape", hl.dsp.exec_cmd(menu))
+hl.bind("SUPER + V", hl.dsp.exec_cmd(clipboard))
+hl.bind(mainMod .. "+ ALT + G", hl.dsp.exec_cmd(powermenu))
 
 --hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(wallpaper_engine))
 

@@ -1,7 +1,7 @@
 hl.config({
 	general = {
-		gaps_in = 8,
-		gaps_out = 8,
+		gaps_in = 4,
+		gaps_out = 4,
 
 		border_size = 1,
 
@@ -69,26 +69,15 @@ hl.config({
 hl.config({
 	misc = {
 		force_default_wallpaper = -1,
-		disable_hyprland_logo = false,
+		disable_hyprland_logo = true,
 		vrr = 0,
 	},
 
 	cursor = {
 		hide_on_key_press = true,
-		hide_on_touch = true,
 	},
 
 	render = {
 		direct_scanout = true,
-	},
-})
-
-----------------------
----- ANIMATIONS ----
-----------------------
-
-hl.config({
-	animations = {
-		enabled = true,
 	},
 })

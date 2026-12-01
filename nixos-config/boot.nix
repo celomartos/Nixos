@@ -5,7 +5,7 @@
     # Lanzaboote replaces systemd-boot to sign boot artifacts.
     loader.systemd-boot.enable = lib.mkForce false;
     loader.efi.canTouchEfiVariables = true;
-    loader.timeout = 3;
+    loader.timeout = 0;
 
     lanzaboote = {
       enable = true;
@@ -18,7 +18,13 @@
 
     consoleLogLevel = 3;
 
+    plymouth = {
+      enable = true;
+      theme = "bgrt";
+    };
+
     kernelParams = [
+      "quiet"
       "rd.udev.log_level=3"
       "rd.systemd.show_status=auto"
       "amd_pstate=active"

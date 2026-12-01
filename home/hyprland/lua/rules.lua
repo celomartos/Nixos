@@ -26,11 +26,6 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-	match = { namespace = "notifications" },
-	no_anim = true,
-})
-
-hl.layer_rule({
 	name = "linux-wallpaperengine-fade",
 	match = {
 		namespace = "^linux-wallpaperengine$",
@@ -63,10 +58,21 @@ hl.window_rule({
 	match = {
 		class = "^com\\.gabm\\.satty$",
 	},
+	size = { 700, 700 },
 	float = true,
 	pin = true,
 	center = true,
-	no_anim = true,
+})
+
+hl.window_rule({
+	name = "qView",
+	match = {
+		class = "^com\\.interversehq\\.qView$",
+	},
+	size = { 700, 700 },
+	float = true,
+	pin = true,
+	center = true,
 })
 
 hl.window_rule({
@@ -93,7 +99,7 @@ hl.window_rule({
 	float = true,
 	center = true,
 	size = { 500, 180 },
-	animation = "fade 75%",
+	animation = "fade 76%",
 })
 
 hl.window_rule({
@@ -154,17 +160,10 @@ hl.window_rule({
 	immediate = true,
 })
 
--- Opacity for inactive windows
-hl.window_rule({ match = { float = false, focus = false }, opacity = "0.9 0.9" })
-
 -- GNOME apps
 hl.window_rule({ match = { class = "^(org\\.gnome\\.)" }, border_size = 0, rounding = 12 })
 
 -- Terminal apps - no borders
-hl.window_rule({ match = { class = "^(org\\.wezfurlong\\.wezterm)$" }, border_size = 0 })
-hl.window_rule({ match = { class = "^(Alacritty)$" }, border_size = 0 })
-hl.window_rule({ match = { class = "^(zen)$" }, border_size = 0 })
-hl.window_rule({ match = { class = "^(com\\.mitchellh\\.ghostty)$" }, border_size = 0 })
 hl.window_rule({ match = { class = "^(kitty)$" }, border_size = 0 })
 
 -- Floating windows

@@ -58,7 +58,6 @@ in
   # ============================================================================
 
   home.file = {
-    ".config/mako".source = ../home/mako;
 
     # Optional configurations.
     # ".config/hypr".source = ../home/hyprland;

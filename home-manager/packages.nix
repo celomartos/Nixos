@@ -89,15 +89,10 @@
       hyprcursor
       hyprpolkitagent
       rofi
-      caelestia-shell
-      dux-shell
       quickshell
       matugen
-      dux-search
 
       # Clipboard and input.
-      cliphist
-      wl-clipboard
       ydotool
       wev
 
