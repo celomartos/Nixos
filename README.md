@@ -1,13 +1,13 @@
-# NixOS de Celin
+# NixOS Dotfiles
 
-Configuração declarativa do NixOS para a máquina `nixos`, usando Flakes e módulos organizados por função.
+Configuração declarativa do NixOS, usando Flakes e módulos organizados por função.
 
 ## Uso
 
 Na raiz deste diretório, aplique a configuração com:
 
 ```sh
-sudo nixos-rebuild switch --flake .#nixos
+sudo nixos-rebuild switch --impure --flake .#nixos
 ```
 
 Para atualizar as dependências fixadas no `flake.lock`:
