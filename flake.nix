@@ -24,8 +24,6 @@
   inputs = {
     # Package channels used by the system.
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
-
     # Neovim configuration module.
     nixvim = {
       url = "github:nix-community/nixvim";
@@ -34,11 +32,6 @@
 
     # Additional NixOS modules.
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
-
-    home-manager = {
-      url = "github:nix-community/home-manager/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     lanzaboote = {
       url = "github:nix-community/lanzaboote";
@@ -56,9 +49,7 @@
     {
       self,
       nixpkgs,
-      nixpkgs-stable,
       nixvim,
-      home-manager,
       nix-flatpak,
       lanzaboote,
       chaotic,
@@ -69,22 +60,12 @@
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
 
-        # Pass additional inputs to configuration modules.
-        specialArgs = {
-          inherit nixpkgs-stable;
-        };
-
-        # Compose the system, Home Manager, and external modules.
+        # Compose the system and external modules.
         modules = [
-          ./configuration.nix
+          ./hosts/nixos
 
-          # Home Manager
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.sharedModules = [
-              nixvim.homeModules.nixvim
-            ];
-          }
+          # Nixvim is configured as a NixOS module and installed system-wide.
+          nixvim.nixosModules.nixvim
 
           # External modules
           nix-flatpak.nixosModules.nix-flatpak
