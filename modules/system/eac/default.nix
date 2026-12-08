@@ -39,7 +39,7 @@ in
             moduleDir="$out/lib/modules/${kernel.modDirVersion}"
             mkdir -p "$moduleDir"
             cp -rs \
-              ${kernel}/lib/modules/${kernel.modDirVersion}/. \
+              ${kernel.modules}/lib/modules/${kernel.modDirVersion}/. \
               "$moduleDir/"
             depmod -b "$out" ${kernel.modDirVersion}
           '';
@@ -91,6 +91,8 @@ in
 
     in
     {
+      hardware.cpu.amd.ryzen-smu.enable = lib.mkForce false;
+
       boot.kernelModules = lib.mkAfter [
         "vfat"
         "nf_tables"
