@@ -31,6 +31,11 @@
     priority = 100;
   };
   services.fstrim.enable = true;
+
+  services.udev.extraRules = ''
+    ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"
+  '';
+
   environment.systemPackages = with pkgs; [
     lm_sensors
     compsize

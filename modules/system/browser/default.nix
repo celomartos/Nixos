@@ -11,7 +11,6 @@ let
   extensionIds = [
     "eimadpbcbfnmbkopoojfekhnkhdbieeh" # Dark Reader
     "ghmbeldphafepmbegfdlkpapadhbakde" # Proton Pass
-    "jcokkipkhhgiakinbnnplhkdbjbgcgpe" # uBlock Origin
   ];
   extensionManifests = map (id: {
     inherit id;

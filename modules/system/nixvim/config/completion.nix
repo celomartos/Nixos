@@ -32,10 +32,12 @@
           ];
           mapping = {
             "<C-Space>" = "cmp.mapping.complete()";
-            "<C-n>" = "cmp.mapping.select_next_item()";
-            "<C-p>" = "cmp.mapping.select_prev_item()";
+            "<C-k>" = "cmp.mapping.select_next_item()";
+            "<C-j>" = "cmp.mapping.select_prev_item()";
             "<C-e>" = "cmp.mapping.abort()";
             "<CR>" = "cmp.mapping.confirm({ select = true })";
+            "<Down>" = "cmp.mapping.select_next_item()";
+            "<Up>" = "cmp.mapping.select_prev_item()";
           };
         };
       };
