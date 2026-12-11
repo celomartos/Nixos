@@ -29,5 +29,6 @@
     hydralauncher
     protonup-qt
     heroic
+    mcaselector
   ];
 }

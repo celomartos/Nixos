@@ -46,5 +46,6 @@
     geekbench
     stress-ng
     cpu-x
+    dmidecode
   ];
 }
