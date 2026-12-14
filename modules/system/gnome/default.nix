@@ -17,6 +17,7 @@
     gnome-boxes
     gnome-control-center
     nautilus
+    file-roller
 
     gnomeExtensions.appindicator
     gnomeExtensions.blur-my-shell
