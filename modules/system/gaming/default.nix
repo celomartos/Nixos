@@ -22,13 +22,10 @@
   };
 
   environment.systemPackages = with pkgs; [
-    prismlauncher
     mangohud
     wineWow64Packages.stable
     winetricks
     hydralauncher
-    protonup-qt
-    heroic
     mcaselector
   ];
 }

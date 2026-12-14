@@ -25,8 +25,6 @@
   ];
   services.resolved.enable = false;
   environment.systemPackages = with pkgs; [
-    proton-vpn
-    qbittorrent
     dig
   ];
 }

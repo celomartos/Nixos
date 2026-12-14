@@ -10,7 +10,5 @@
     file
     pciutils
     psmisc
-    obsidian
-    gimp
   ];
 }

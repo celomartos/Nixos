@@ -18,9 +18,6 @@
     unrar
     zip
     p7zip
-    file-roller
-    kdePackages.ark
-    qview
     woeusb
   ];
 }

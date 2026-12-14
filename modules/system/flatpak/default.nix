@@ -4,10 +4,25 @@
   services.flatpak = {
     enable = true;
     packages = [
-      "org.vinegarhq.Sober"
+      "com.discordapp.Discord"
+      "com.heroicgameslauncher.hgl"
+      "com.interversehq.qView"
+      "com.obsproject.Studio"
+      "com.obsproject.Studio.Plugin.OBSVkCapture"
+      "com.obsproject.Studio.Plugin.PipeWireAudioCapture"
+      "com.protonvpn.www"
       "com.stremio.Stremio"
       "com.usebottles.bottles"
-      "com.discordapp.Discord"
+      "it.mijorus.gearlever"
+      "md.obsidian.Obsidian"
+      "net.davidotek.pupgui2"
+      "org.gimp.GIMP"
+      "org.gnome.FileRoller"
+      "io.mpv.Mpv"
+      "org.kde.ark"
+      "org.prismlauncher.PrismLauncher"
+      "org.qbittorrent.qBittorrent"
+      "org.vinegarhq.Sober"
     ];
     update.auto = {
       enable = true;
