@@ -221,7 +221,7 @@ let
   screenshotMenu = "${userHome}/.config/rofi/scripts/screenshotmenu.sh";
   bootMenu = "${userHome}/.config/rofi/scripts/boot-menu.sh";
   dmsRestart = "dms systemd restart";
-  fileManager = "thunar";
+  fileManager = "nautilus";
   browser = "brave-origin";
   anonymousBrowser = "brave-origin --incognito";
   discord = "flatpak run com.discordapp.Discord";
@@ -459,33 +459,6 @@ let
       float = true;
       pin = true;
       center = true;
-    }
-    {
-      name = "thunar-rename-dialog";
-      match = {
-        class = "^thunar$";
-        initial_title = "^Rename.*$";
-      };
-      float = true;
-      center = true;
-      size = [
-        500
-        180
-      ];
-    }
-    {
-      name = "thunar-attention-dialog";
-      match = {
-        class = "^thunar$";
-        initial_title = "^Attention.*$";
-      };
-      float = true;
-      center = true;
-      size = [
-        500
-        180
-      ];
-      animation = "fade 76%";
     }
     {
       name = "steam-settings-dialog";

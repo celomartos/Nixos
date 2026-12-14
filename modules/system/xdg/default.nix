@@ -120,7 +120,7 @@ in
 
   config = lib.mkIf cfg.enable {
     xdg.mime.defaultApplications = (lib.genAttrs imageMimeTypes (_: "qview.desktop")) // {
-      "inode/directory" = [ "thunar.desktop" ];
+      "inode/directory" = [ "org.gnome.Nautilus.desktop" ];
       "text/plain" = [ "neovim.desktop" ];
       "text/x-c" = [ "neovim.desktop" ];
       "text/x-c++" = [ "neovim.desktop" ];

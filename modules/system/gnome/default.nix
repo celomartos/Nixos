@@ -11,7 +11,13 @@
 
   # Utilitários básicos
   environment.systemPackages = with pkgs; [
+    gnome-software
+    gnome-disk-utility
+    baobab
+    gnome-boxes
     gnome-control-center
+    nautilus
+
     gnomeExtensions.appindicator
     gnomeExtensions.blur-my-shell
     gnomeExtensions.dash-to-dock
