@@ -26,5 +26,6 @@
   services.resolved.enable = false;
   environment.systemPackages = with pkgs; [
     dig
+    proton-vpn
   ];
 }

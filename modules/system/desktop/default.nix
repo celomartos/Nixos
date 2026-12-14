@@ -11,6 +11,10 @@
     enablePkexecWrapper = true;
   };
 
+  xdg.portal.extraPortals = [
+  pkgs.xdg-desktop-portal-gtk
+];
+
   hardware.amdgpu.initrd.enable = true;
   environment.sessionVariables.GSK_RENDERER = "gl";
 

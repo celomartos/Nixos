@@ -18,5 +18,5 @@
   ];
 
   # Não utilizar GDM
-  services.displayManager.gdm.enable = false;
+  services.displayManager.gdm.enable = true;
 }
