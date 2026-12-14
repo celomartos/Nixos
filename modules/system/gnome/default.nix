@@ -17,6 +17,5 @@
     gnomeExtensions.dash-to-dock
   ];
 
-  # Não utilizar GDM
   services.displayManager.gdm.enable = true;
 }
