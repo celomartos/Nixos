@@ -4,14 +4,13 @@
   programs.dux-shell = {
     enable = true;
     systemd = {
-      enable = true;
-      restartIfChanged = true;
+      enable = false;
     };
   };
   programs.dux-search = {
     enable = true;
     systemd = {
-      enable = true;
+      enable = false;
       target = "default.target";
     };
   };
