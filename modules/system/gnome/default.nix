@@ -7,6 +7,10 @@
   services.gnome.core-developer-tools.enable = false;
   services.gnome.games.enable = false;
 
+  environment.gnome.excludePackages = with pkgs; [
+    gnome-tour
+  ];
+
   environment.systemPackages = with pkgs; [
     gnome-software
     gnome-disk-utility
@@ -15,6 +19,8 @@
     gnome-control-center
     nautilus
     file-roller
+    gnome-text-editor
+    gnome-tweaks
 
     gnomeExtensions.appindicator
     gnomeExtensions.blur-my-shell
@@ -22,4 +28,5 @@
   ];
 
   services.displayManager.gdm.enable = true;
+  programs.dconf.enable = true;
 }

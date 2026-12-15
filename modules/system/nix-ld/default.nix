@@ -28,6 +28,10 @@
       systemd
       alsa-lib
       libglvnd
+      wayland
+      libxkbcommon
+      stdenv.cc.cc.lib
+      libpulseaudio
     ];
   };
 }

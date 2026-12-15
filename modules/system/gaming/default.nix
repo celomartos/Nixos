@@ -17,14 +17,10 @@
 
     # AMD_VULKAN_ICD = "RADV";
     # KWIN_COMPOSE = "O2ES";
-
-    GSK_RENDERER = "gl";
   };
 
   environment.systemPackages = with pkgs; [
     mangohud
-    wineWow64Packages.stable
-    winetricks
     hydralauncher
     mcaselector
   ];

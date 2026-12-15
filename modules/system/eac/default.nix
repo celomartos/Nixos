@@ -262,8 +262,8 @@ in
 
         # Registra o bootloader EAC sem alterar o BootOrder.
         efibootmgr=${pkgs.efibootmgr}/bin/efibootmgr
-        if ! "$efibootmgr" | ${pkgs.gnugrep}/bin/grep -Fq -- \
-          '\EFI\cachyos-eac\systemd-bootx64.efi'; then
+        if ! "$efibootmgr" -v | ${pkgs.gnugrep}/bin/grep -Fqi -- \
+        '\EFI\cachyos-eac\systemd-bootx64.efi'; then
           "$efibootmgr" --create-only \
             --disk "/dev/$esp_parent" \
             --part "$esp_partition" \

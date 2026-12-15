@@ -18,10 +18,10 @@ in
       environment.etc."xdg/kitty/kitty.conf".text = ''
         font_family MonaspiceNe Nerd Font Mono
         font_size 12
-        background #111111
+        background #000000
         background_opacity 0.7
-        background_blur 0
-        remember_window_size no
+        background_blur 1
+        remember_window_size yes
         tab_bar_edge bottom
         tab_bar_style powerline
         tab_powerline_style slanted

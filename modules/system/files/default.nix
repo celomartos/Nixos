@@ -14,6 +14,5 @@
     zip
     p7zip
     woeusb
-    kdePackages.ark
   ];
 }

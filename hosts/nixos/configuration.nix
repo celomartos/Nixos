@@ -2,6 +2,7 @@
 {
   users.users.celin = {
     isNormalUser = true;
+    createHome = true;
     description = "celin";
     extraGroups = [
       "networkmanager"
@@ -18,7 +19,6 @@
     nixvim.enable = true;
     fish.enable = true;
     terminal.enable = true;
-    xdg.enable = true;
   };
 
   system.stateVersion = "26.05";

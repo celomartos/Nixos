@@ -15,6 +15,8 @@
   };
   services.fstrim.enable = true;
 
+  fileSystems."/".options = [ "noatime" ];
+
   services.udev.extraRules = ''
     ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"
   '';
@@ -22,7 +24,6 @@
   environment.systemPackages = with pkgs; [
     lm_sensors
     compsize
-    btrfs-assistant
     ntfs3g
     vulkan-tools
     mesa-demos
