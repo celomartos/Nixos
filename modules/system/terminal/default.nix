@@ -73,6 +73,7 @@ in
         interactiveShellInit = lib.mkAfter ''
 
           HISTCONTROL=erasedups
+          HISTTIMEFORMAT='%T  '
 
           # Kitty shell integration
           if test -n "$KITTY_INSTALLATION_DIR"; then
@@ -81,7 +82,7 @@ in
           fi
 
           # Prompt
-          PS1='[\[\e[38;5;196m\]\u\[\e[0m\]\\$\[\e[38;5;51m\]\h\[\e[0m\]]\[\e[37m\] in\[\e[0m\] \w >_ '
+          PS1='\t[\[\e[38;5;51m\]\u\[\e[0m\]\\$\[\e[38;5;51m\]\h\[\e[0m\]]\[\e[37m\] in\[\e[0m\] \w >_ '
 
           # Extract archives
           extract() {

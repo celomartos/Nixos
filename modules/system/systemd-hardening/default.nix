@@ -104,6 +104,7 @@
 
     ratbagd.serviceConfig = {
       # Gaming mouse daemon requires /dev/hidraw*.
+      # Restrict device access to the hidraw character device group.
       # AF_NETLINK is required for udev hotplug monitoring.
       # AF_UNIX is required for system D-Bus communication.
 
@@ -130,6 +131,12 @@
       ];
 
       SystemCallArchitectures = "native";
+      MemoryDenyWriteExecute = true;
+
+      DevicePolicy = "closed";
+      DeviceAllow = [
+        "char-hidraw rw"
+      ];
     };
 
     dnsproxy.serviceConfig = {
@@ -170,8 +177,9 @@
     systemd-rfkill.serviceConfig = {
       # Upstream provides NoNewPrivileges and StateDirectory=systemd/rfkill.
       # ProtectSystem=strict preserves writes to the StateDirectory.
-      # PrivateDevices is intentionally omitted for /dev/rfkill access.
-      # AF_UNIX is required by sd_notify(); no AF_NETLINK is needed.
+      # The socket unit passes the already-open /dev/rfkill descriptor.
+      # AF_NETLINK is required by the udev device monitor.
+      # AF_UNIX is required by sd_notify().
 
       ProtectSystem = "strict";
       ProtectHome = true;
@@ -194,6 +202,12 @@
 
       RestrictAddressFamilies = [
         "AF_UNIX"
+        "AF_NETLINK"
+      ];
+
+      DevicePolicy = "closed";
+      DeviceAllow = [
+        "/dev/rfkill rw"
       ];
     };
   };
