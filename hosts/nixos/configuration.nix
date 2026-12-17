@@ -14,7 +14,6 @@
 
   userSettings = {
     appearance.enable = true;
-    browser.enable = true;
     fastfetch.enable = true;
     nixvim.enable = true;
     terminal.enable = true;

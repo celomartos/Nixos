@@ -93,12 +93,6 @@ in
             name = "Discord";
           };
 
-          "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3" = {
-            binding = "<Shift><Control>n";
-            command = "brave-origin --incognito";
-            name = "Brave Incognito";
-          };
-
           # GNOME Shell
           "org/gnome/shell/keybindings" = {
             focus-active-notification = emptyStringArray;

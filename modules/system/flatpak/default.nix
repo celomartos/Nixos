@@ -4,6 +4,7 @@
   services.flatpak = {
     enable = true;
     packages = [
+      #flathub packages
       "com.heroicgameslauncher.hgl"
       "com.interversehq.qView"
       "com.obsproject.Studio"
@@ -18,7 +19,26 @@
       "io.mpv.Mpv"
       "org.prismlauncher.PrismLauncher"
       "org.qbittorrent.qBittorrent"
+
+      #flatpark packages
+      {
+        appId = "com.brave.Origin";
+        origin = "flatpark";
+      }
+
     ];
+
+    remotes = [
+      {
+        name = "flathub";
+        location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+      }
+      {
+        name = "flatpark";
+        location = "https://dl.flatpark.org/flatpark.flatpakrepo";
+      }
+    ];
+
     update.auto = {
       enable = true;
       onCalendar = "daily";

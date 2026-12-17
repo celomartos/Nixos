@@ -18,7 +18,13 @@ in
       users.defaultUserShell = pkgs.bashInteractive;
       users.users.celin.shell = pkgs.bashInteractive;
 
-      programs.bash.enable = true;
+      programs.bash = {
+        enable = true;
+
+        completion.enable = true;
+        blesh.enable = true;
+      };
+
     }
 
     (lib.mkIf cfg.enable {
@@ -65,6 +71,9 @@ in
         };
 
         interactiveShellInit = lib.mkAfter ''
+
+          HISTCONTROL=erasedups
+
           # Kitty shell integration
           if test -n "$KITTY_INSTALLATION_DIR"; then
             export KITTY_SHELL_INTEGRATION="enabled"
