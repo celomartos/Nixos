@@ -25,6 +25,7 @@ in
     file-roller
     gnome-text-editor
     gnome-tweaks
+    gnome-system-monitor
 
     gnomeExtensions.appindicator
     gnomeExtensions.blur-my-shell
@@ -51,6 +52,7 @@ in
             move-to-workspace-2 = [ "<Super>2" ];
             move-to-workspace-3 = [ "<Super>3" ];
             move-to-workspace-4 = [ "<Super>4" ];
+            move-to-workspace-5 = [ "<Super>5" ];
 
             switch-to-workspace-1 = [ "<Alt>1" ];
             switch-to-workspace-2 = [ "<Alt>2" ];
@@ -87,7 +89,7 @@ in
 
           "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2" = {
             binding = "<Super>d";
-            command = "sunbird";
+            command = "./.local/bin/sunbird";
             name = "Discord";
           };
 

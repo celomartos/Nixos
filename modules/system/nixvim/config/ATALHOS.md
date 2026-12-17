@@ -4,25 +4,25 @@
 
 ## LSP
 
-| Atalho | Modo/contexto | Ação |
-|---|---|---|
-| `gd` | `n` | Ir à definição |
-| `gr` | `n` | Buscar referências |
-| `K` | `n` | Mostrar documentação do símbolo |
-| `<leader>rn` | `n` | Renomear símbolo |
-| `<leader>ca` | `n` | Ações de código |
+| Atalho       | Modo/contexto | Ação                            |
+| ------------ | ------------- | ------------------------------- |
+| `gd`         | `n`           | Ir à definição                  |
+| `gr`         | `n`           | Buscar referências              |
+| `K`          | `n`           | Mostrar documentação do símbolo |
+| `<leader>rn` | `n`           | Renomear símbolo                |
+| `<leader>ca` | `n`           | Ações de código                 |
 
 ## Navegação e busca
 
-| Atalho | Modo/contexto | Ação |
-|---|---|---|
-| `<leader>ff` | `n` | Telescope: buscar arquivos |
-| `<leader>fg` | `n` | Telescope: busca textual no projeto |
-| `<leader>j` | `n`, `v`, `o` | Flash: busca rápida |
-| `<leader>J` | `n`, `v`, `o` | Flash: busca por Treesitter |
-| `r` | `o` | Flash: movimento remoto |
-| `<leader>sd` | `n` | Abrir dashboard Snacks |
-| `f` / `g` / `r` / `n` / `t` / `s` / `q` | Dashboard | Buscar arquivos / buscar texto / recentes / novo arquivo / temas / restaurar sessão / sair |
+| Atalho                                  | Modo/contexto | Ação                                                                                       |
+| --------------------------------------- | ------------- | ------------------------------------------------------------------------------------------ |
+| `<leader>ff`                            | `n`           | Telescope: buscar arquivos                                                                 |
+| `<leader>fg`                            | `n`           | Telescope: busca textual no projeto                                                        |
+| `<leader>j`                             | `n`, `v`, `o` | Flash: busca rápida                                                                        |
+| `<leader>J`                             | `n`, `v`, `o` | Flash: busca por Treesitter                                                                |
+| `r`                                     | `o`           | Flash: movimento remoto                                                                    |
+| `<leader>sd`                            | `n`           | Abrir dashboard Snacks                                                                     |
+| `f` / `g` / `r` / `n` / `t` / `s` / `q` | Dashboard     | Buscar arquivos / buscar texto / recentes / novo arquivo / temas / restaurar sessão / sair |
 
 ## Explorer e pickers
 

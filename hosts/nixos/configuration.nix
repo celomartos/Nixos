@@ -17,7 +17,6 @@
     browser.enable = true;
     fastfetch.enable = true;
     nixvim.enable = true;
-    fish.enable = true;
     terminal.enable = true;
   };
 

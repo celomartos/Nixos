@@ -26,6 +26,7 @@ in
       environment.systemPackages = with pkgs; [
         (papirus-icon-theme.override { color = "black"; })
         graphite-cursors
+        bibata-cursors
         qt6Packages.qt6ct
         libsForQt5.qt5ct
         kdePackages.kcolorscheme

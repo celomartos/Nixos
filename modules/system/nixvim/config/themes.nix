@@ -12,7 +12,7 @@
       # THEME
       # ============================================================================
 
-      colorscheme = "oxocarbon";
+      colorscheme = "";
       extraPlugins = [
         pkgs.vimPlugins.oxocarbon-nvim
         pkgs.vimPlugins.nvim-nio

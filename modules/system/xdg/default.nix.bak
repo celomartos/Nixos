@@ -1,32 +1,16 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ ... }:
 
 {
-  options.userSettings.xdg.enable = lib.mkEnableOption "XDG user configuration";
+  environment.sessionVariables = {
+    TERMINAL = "kitty";
+  };
 
-  config = lib.mkIf config.userSettings.xdg.enable {
-    environment.systemPackages = [
-      (pkgs.makeDesktopItem {
-        name = "com.stremio.Stremio";
-        desktopName = "Stremio";
-        comment = "Freedom To Stream";
-        icon = "com.stremio.Stremio";
-        categories = [
-          "Utility"
-          "AudioVideo"
-          "Video"
-          "Player"
-        ];
-        exec = "flatpak run --branch=stable --arch=x86_64 --command=stremio com.stremio.Stremio --no-window-decorations";
-        terminal = false;
-        startupNotify = true;
-        dbusActivatable = false;
-        mimeTypes = [ "x-scheme-handler/stremio" ];
-      })
-    ];
+  xdg.terminal-exec = {
+    enable = true;
+
+    settings = {
+      GNOME = [ "kitty.desktop" ];
+      default = [ "kitty.desktop" ];
+    };
   };
 }
