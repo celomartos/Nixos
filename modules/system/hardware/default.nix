@@ -31,5 +31,7 @@
     stress-ng
     cpu-x
     dmidecode
+    pciutils
+
   ];
 }

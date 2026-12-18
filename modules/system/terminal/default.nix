@@ -13,7 +13,11 @@ in
 
   config = lib.mkMerge [
     {
-      environment.systemPackages = [ pkgs.kitty ];
+      environment.systemPackages = with pkgs; [
+        kitty
+        btop
+        psmisc
+      ];
 
       users.defaultUserShell = pkgs.bashInteractive;
       users.users.celin.shell = pkgs.bashInteractive;

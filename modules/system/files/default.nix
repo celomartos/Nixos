@@ -16,5 +16,6 @@
     woeusb
     nautilus
     file-roller
+    file
   ];
 }
