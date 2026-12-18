@@ -42,6 +42,7 @@ in
           # Window Manager
           "org/gnome/desktop/wm/keybindings" = {
             close = [ "<Super>q" ];
+            switch-to-application-5 = emptyStringArray;
 
             cycle-windows = emptyStringArray;
             cycle-windows-backward = emptyStringArray;
