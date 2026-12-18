@@ -30,7 +30,7 @@
       "systemd.show_status=false"
       "amd_pstate=active"
       "preempt=full"
-      "transparent_hugepage=always"
+      "transparent_hugepage=madvise"
       "nowatchdog"
 
       #Risk kernel parameter

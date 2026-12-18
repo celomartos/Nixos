@@ -617,6 +617,7 @@ let
     hyprpolkitagent
     cava
     kdePackages.kservice
+    gnome-themes-extra
   ];
 in
 {
