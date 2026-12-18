@@ -14,5 +14,7 @@
     zip
     p7zip
     woeusb
+    nautilus
+    file-roller
   ];
 }

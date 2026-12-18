@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   services.pulseaudio.enable = false;
@@ -37,5 +37,11 @@
       }
     ];
   };
+
+  environment.systemPackages = with pkgs; [
+    easyeffects
+    ffmpeg
+    playerctl
+  ];
 
 }

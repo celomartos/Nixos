@@ -21,8 +21,6 @@ in
     baobab
     gnome-boxes
     gnome-control-center
-    nautilus
-    file-roller
     gnome-text-editor
     gnome-tweaks
     gnome-system-monitor
