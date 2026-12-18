@@ -21,6 +21,8 @@
         pkgs.vimPlugins.kanagawa-nvim
         pkgs.vimPlugins.gruvbox-nvim
         pkgs.vimPlugins.vim-moonfly-colors
+        pkgs.vimPlugins.lush-nvim
+        pkgs.vimPlugins.cyberdream-nvim
       ];
 
     };
