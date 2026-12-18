@@ -19,6 +19,7 @@
       "io.mpv.Mpv"
       "org.prismlauncher.PrismLauncher"
       "org.qbittorrent.qBittorrent"
+      "com.github.tchx84.Flatseal"
 
       #flatpark packages
       {
