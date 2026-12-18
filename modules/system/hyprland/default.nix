@@ -58,8 +58,8 @@ let
   appearanceConfigs = [
     {
       general = {
-        gaps_in = 4;
-        gaps_out = 4;
+        gaps_in = 8;
+        gaps_out = 25;
         border_size = 1;
         col = {
           active_border = "rgba(ffffffff)";
@@ -218,16 +218,13 @@ let
 
   mainMod = "SUPER";
   screenshot = ''hyprshot --freeze -m region -o "$HOME/Pictures/Screenshots"'';
-  screenshotMenu = "${userHome}/.config/rofi/scripts/screenshotmenu.sh";
-  bootMenu = "${userHome}/.config/rofi/scripts/boot-menu.sh";
-  dmsRestart = "dms systemd restart";
-  fileManager = "nautilus";
-  browser = "brave-origin";
-  anonymousBrowser = "brave-origin --incognito";
+  fileManager = "nautilus --new-window";
+  browser = "flatpak run com.brave.Origin";
+  anonymousBrowser = "flatpak run com.brave.Origin --incognito";
   discord = "flatpak run com.discordapp.Discord";
-  spotlight = "dms ipc call spotlight open";
-  clipboard = "dms ipc call clipboard open";
-  powerMenu = "dms ipc call powermenu toggle";
+  restartBar = "systemctl --user restart waybar";
+  spotlight = "rofi -show drun";
+  clipboard = "cliphist list | rofi -dmenu -display-columns 2 | cliphist decode | wl-copy";
 
   exec = command: rawLua "hl.dsp.exec_cmd(${toLua command})";
   action = command: rawLua command;
@@ -237,42 +234,52 @@ let
       key = "${mainMod} + Q";
       value = action "hl.dsp.window.close()";
     }
+
     {
       key = "${mainMod} + SPACE";
       value = action "hl.dsp.window.fullscreen()";
     }
+
     {
       key = "${mainMod} + O";
       value = action ''hl.dsp.window.float({ action = "toggle" })'';
     }
+
     {
       key = "${mainMod} + H";
       value = action ''hl.dsp.focus({ direction = "left" })'';
     }
+
     {
       key = "${mainMod} + L";
       value = action ''hl.dsp.focus({ direction = "right" })'';
     }
+
     {
       key = "${mainMod} + K";
       value = action ''hl.dsp.focus({ direction = "up" })'';
     }
+
     {
       key = "${mainMod} + J";
       value = action ''hl.dsp.focus({ direction = "down" })'';
     }
+
     {
       key = "${mainMod} + SHIFT + H";
       value = action ''hl.dsp.window.move({ direction = "left" })'';
     }
+
     {
       key = "${mainMod} + SHIFT + L";
       value = action ''hl.dsp.window.move({ direction = "right" })'';
     }
+
     {
       key = "${mainMod} + SHIFT + K";
       value = action ''hl.dsp.window.move({ direction = "up" })'';
     }
+
     {
       key = "${mainMod} + SHIFT + J";
       value = action ''hl.dsp.window.move({ direction = "down" })'';
@@ -302,58 +309,57 @@ let
       key = "${mainMod} + F";
       value = exec screenshot;
     }
-    {
-      key = "${mainMod} + SHIFT + F";
-      value = exec "bash ${screenshotMenu}";
-    }
-    {
-      key = "${mainMod} + W";
-      value = exec dmsRestart;
-    }
+
     {
       key = "${mainMod} + T";
       value = exec "kitty";
     }
+
     {
       key = "${mainMod} + E";
       value = exec fileManager;
     }
+
+    {
+      key = "${mainMod} + W";
+      value = exec restartBar;
+    }
+
     {
       key = "${mainMod} + N";
       value = exec browser;
     }
+
     {
       key = "CTRL + SHIFT + N";
       value = exec anonymousBrowser;
     }
+
     {
       key = "${mainMod} + D";
       value = exec discord;
     }
+
     {
       key = "${mainMod} + P";
       value = exec "hyprpicker -a";
     }
+
     {
       key = "CTRL + SHIFT + Escape";
       value = exec "kitty -e btop";
     }
+
     {
       key = "ALT + Escape";
       value = exec spotlight;
     }
+
     {
-      key = "SUPER + V";
+      key = "${mainMod} + V";
       value = exec clipboard;
     }
-    {
-      key = "SUPER + ALT + G";
-      value = exec powerMenu;
-    }
-    {
-      key = "${mainMod} + B";
-      value = exec bootMenu;
-    }
+
     {
       key = "${mainMod} + mouse:272";
       value = action "hl.dsp.window.drag()";
@@ -361,6 +367,7 @@ let
         mouse = true;
       };
     }
+
     {
       key = "${mainMod} + mouse:273";
       value = action "hl.dsp.window.resize()";
@@ -368,26 +375,31 @@ let
         mouse = true;
       };
     }
+
     {
       key = "XF86AudioNext";
       value = exec "playerctl next";
       options.locked = true;
     }
+
     {
       key = "XF86AudioPause";
       value = exec "playerctl play-pause";
       options.locked = true;
     }
+
     {
       key = "XF86AudioPlay";
       value = exec "playerctl play-pause";
       options.locked = true;
     }
+
     {
       key = "XF86AudioPrev";
       value = exec "playerctl previous";
       options.locked = true;
     }
+
     {
       key = "XF86AudioRaiseVolume";
       value = exec "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+";
@@ -396,6 +408,7 @@ let
         repeating = true;
       };
     }
+
     {
       key = "XF86AudioLowerVolume";
       value = exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
@@ -497,26 +510,9 @@ let
       center = true;
     }
     {
-      name = "ark-extract-dialog";
-      match = {
-        class = "^org[.]kde[.]ark$";
-        initial_title = "^Extract — Ark$";
-      };
-      float = true;
-      size = [
-        550
-        550
-      ];
-      center = true;
-    }
-    {
       match.class = "^(org\\.gnome\\.)";
       border_size = 0;
       rounding = 12;
-    }
-    {
-      match.class = "^(kitty)$";
-      border_size = 0;
     }
     {
       match.class = "^(gnome-calculator)$";
@@ -524,14 +520,6 @@ let
     }
     {
       match.class = "^(blueman-manager)$";
-      float = true;
-    }
-    {
-      match.class = "^(org\\.gnome\\.Nautilus)$";
-      float = true;
-    }
-    {
-      match.class = "^(dev\\.duxlabs\\.shell)$";
       float = true;
     }
     {
@@ -566,6 +554,11 @@ let
   ++ [
     ''hl.on("hyprland.start", function()''
     ''hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")''
+    ''hl.exec_cmd("systemctl --user start waybar")''
+    ''hl.exec_cmd("systemctl --user start mako")''
+    ''hl.exec_cmd("waypaper --restore")''
+    ''hl.exec_cmd("wl-paste --type text --watch cliphist store")''
+    ''hl.exec_cmd("wl-paste --type image --watch cliphist store")''
     ''hl.exec_cmd("systemctl --user start hyprpolkitagent")''
     ''hl.exec_cmd("kbuildsycoca6")''
     "end)"
@@ -615,6 +608,15 @@ let
     grim
     slurp
     satty
+    waybar
+    waypaper
+    mako
+    cliphist
+    wl-clipboard
+    nwg-look
+    hyprpolkitagent
+    cava
+    kdePackages.kservice
   ];
 in
 {

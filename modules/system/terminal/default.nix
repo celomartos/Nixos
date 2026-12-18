@@ -52,7 +52,7 @@ in
         background #000000
         background_opacity 0.7
         background_blur 1
-        remember_window_size yes
+        remember_window_size no
         tab_bar_edge bottom
         tab_bar_style powerline
         tab_powerline_style slanted
