@@ -46,6 +46,7 @@ in
       environment.etc."xdg/kitty/kitty.conf".text = ''
         shell_integration disabled
         confirm_os_window_close -1
+        enable_audio_bell no
 
         font_family MonaspiceNe Nerd Font Mono
         font_size 12

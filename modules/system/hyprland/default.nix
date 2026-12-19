@@ -221,7 +221,7 @@ let
   fileManager = "nautilus --new-window";
   browser = "flatpak run com.brave.Origin";
   anonymousBrowser = "flatpak run com.brave.Origin --incognito";
-  discord = "flatpak run com.discordapp.Discord";
+  discord = "./.local/share/sunbird/sunbird";
   restartBar = "systemctl --user restart waybar";
   spotlight = "rofi -show drun";
   clipboard = "cliphist list | rofi -dmenu -display-columns 2 | cliphist decode | wl-copy";
