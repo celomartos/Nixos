@@ -38,6 +38,10 @@
           enable = true;
           package = pkgs.kdePackages.qtdeclarative;
         };
+        marksman = {
+          enable = true;
+          package = pkgs.marksman;
+        };
       };
     };
   };
