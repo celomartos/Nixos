@@ -7,6 +7,12 @@
   config = lib.mkIf config.userSettings.nixvim.enable {
     programs.nixvim.keymaps = [
       {
+        mode = "n";
+        key = "z";
+        action = "<Nop>";
+        options.desc = "Disable built-in z commands";
+      }
+      {
         mode = "i";
         key = "<C-l>";
         action = "<cmd>lua require(\"luasnip\").jump(1)<CR>";
