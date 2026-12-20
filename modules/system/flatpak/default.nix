@@ -20,6 +20,8 @@
       "org.prismlauncher.PrismLauncher"
       "org.qbittorrent.qBittorrent"
       "com.github.tchx84.Flatseal"
+      "org.gnome.TextEditor"
+      "org.gnome.Boxes"
 
       #flatpark packages
       {

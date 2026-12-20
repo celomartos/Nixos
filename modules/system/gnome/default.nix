@@ -19,9 +19,7 @@ in
     gnome-software
     gnome-disk-utility
     baobab
-    gnome-boxes
     gnome-control-center
-    gnome-text-editor
     gnome-tweaks
     gnome-system-monitor
 
