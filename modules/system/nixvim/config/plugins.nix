@@ -7,6 +7,15 @@
 {
   config = lib.mkIf config.userSettings.nixvim.enable {
     programs.nixvim.plugins = {
+      which-key = {
+        enable = true;
+        settings.win = {
+          col = -1;
+          width.max = 55;
+          padding = [ 0 1 ];
+        };
+      };
+
       snacks = {
         enable = true;
         settings = {
