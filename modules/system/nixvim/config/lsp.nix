@@ -6,7 +6,6 @@
 }:
 {
   config = lib.mkIf config.userSettings.nixvim.enable {
-    # Language servers and diagnostics.
     programs.nixvim.plugins.lsp = {
       enable = true;
       servers = {

@@ -11,6 +11,7 @@
       enable = true;
       defaultEditor = true;
       nixpkgs.source = pkgs.path;
+      colorscheme = "quiet";
 
       opts = {
         termguicolors = true;

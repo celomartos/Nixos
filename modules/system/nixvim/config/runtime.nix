@@ -15,7 +15,7 @@
         command = "checktime",
       })
 
-      -- Add parentheses after accepting a function or method completion.
+      -- Add parentheses after confirming a function or method completion.
       local cmp_autopairs = require("nvim-autopairs.completion.cmp")
       require("cmp").event:on("confirm_done", cmp_autopairs.on_confirm_done())
 
@@ -42,7 +42,6 @@
         }),
       })
 
-      -- Keep the editor background transparent.
       local transparent_groups = {
         "Normal", "NormalNC", "NormalFloat", "FloatBorder", "SignColumn",
         "EndOfBuffer", "NormalSB", "MsgArea", "MsgSeparator", "FloatTitle",
@@ -60,13 +59,13 @@
         end
       end
 
+      -- Reapply transparency after every colorscheme change.
       vim.api.nvim_create_autocmd("ColorScheme", {
         desc = "Keep editor background transparent",
         callback = apply_transparency,
       })
       apply_transparency()
 
-      -- Restore the cursor to the last position used in an existing file.
       vim.api.nvim_create_autocmd("BufReadPost", {
         pattern = "*",
         callback = function(event)

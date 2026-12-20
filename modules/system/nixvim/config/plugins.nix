@@ -3,10 +3,36 @@
   lib,
   ...
 }:
+
 {
   config = lib.mkIf config.userSettings.nixvim.enable {
-    # Editing-focused plugins.
     programs.nixvim.plugins = {
+      snacks = {
+        enable = true;
+        settings = {
+          picker.layout.preset = "telescope";
+          picker.sources.explorer.layout = {
+            preset = "sidebar";
+            preview = false;
+            layout = {
+              width = 28;
+              min_width = 28;
+            };
+          };
+          picker.sources.explorer.win.input.keys."<Esc>" = false;
+          picker.sources.explorer.win.list.keys = {
+            "<C-t>" = false;
+            "<Esc>" = false;
+          };
+          picker.sources.explorer.win.preview.keys."<Esc>" = false;
+          explorer = {
+            enabled = true;
+            replace_netrw = true;
+            trash = true;
+          };
+        };
+      };
+
       treesitter = {
         enable = true;
         highlight.enable = true;
@@ -26,9 +52,11 @@
           yaml
         ];
       };
+
       nvim-autopairs.enable = true;
       mini-surround.enable = true;
       comment.enable = true;
+
       conform-nvim = {
         enable = true;
         settings = {
@@ -41,7 +69,7 @@
             cpp = [ "clang_format" ];
             lua = [ "stylua" ];
             rust = [ "rustfmt" ];
-            nix = [ "nixfmt" ]; # nixfmt-rfc-style fornece o binário nixfmt
+            nix = [ "nixfmt" ]; # nixfmt-rfc-style provides the nixfmt executable.
           };
         };
       };

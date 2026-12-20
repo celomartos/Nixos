@@ -6,16 +6,11 @@
 
 {
   config = lib.mkIf config.userSettings.nixvim.enable {
-    # Completion sources and snippets.
     programs.nixvim.plugins = {
       cmp-nvim-lsp.enable = true;
-
       cmp_luasnip.enable = true;
-
       luasnip.enable = true;
-
       cmp-path.enable = true;
-
       cmp-buffer.enable = true;
 
       cmp = {
