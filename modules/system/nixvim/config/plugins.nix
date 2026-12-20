@@ -66,6 +66,8 @@
         ];
       };
 
+      render-markdown.enable = true;
+
       nvim-autopairs.enable = true;
       mini-surround.enable = true;
       comment.enable = true;
