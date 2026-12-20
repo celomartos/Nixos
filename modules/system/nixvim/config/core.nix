@@ -12,10 +12,6 @@
       defaultEditor = true;
       nixpkgs.source = pkgs.path;
 
-      # ============================================================================
-      # EDITOR DEFAULTS
-      # ============================================================================
-
       opts = {
         termguicolors = true;
         clipboard = "unnamedplus";
@@ -30,18 +26,7 @@
         tabstop = 2;
         shiftround = true;
         undofile = true;
-        sessionoptions = [
-          "buffers"
-          "curdir"
-          "tabpages"
-          "winsize"
-          "help"
-          "globals"
-          "skiprtp"
-          "folds"
-        ];
       };
-
     };
   };
 }
