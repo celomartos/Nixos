@@ -12,6 +12,7 @@
       defaultEditor = true;
       nixpkgs.source = pkgs.path;
       colorscheme = "quiet";
+      globals.mapleader = " ";
 
       opts = {
         termguicolors = true;
