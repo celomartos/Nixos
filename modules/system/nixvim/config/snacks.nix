@@ -291,6 +291,7 @@
           '';
 
           picker.sources.explorer.win.list.keys.U = "explorer_undo";
+          picker.sources.explorer.win.list.keys."<C-t>" = "";
 
           explorer = {
             enabled = true;

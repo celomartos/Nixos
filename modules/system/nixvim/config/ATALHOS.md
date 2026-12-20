@@ -1,6 +1,6 @@
 # Atalhos Neovim (Nixvim)
 
-`<leader>` é `\`. Não há `mapleader`/`maplocalleader` personalizado. `n`: normal; `i`: inserção; `v`: visual; `o`: operador-pendente; `t`: terminal. Mapas de plugins valem no contexto indicado. Padrões do plugin são distintos dos mapas definidos nesta configuração.
+`<leader>` é `\`. Não há `mapleader`/`maplocalleader` personalizado. `n`: normal; `i`: inserção; `v`: visual; `o`: operador-pendente. Mapas de plugins valem no contexto indicado. Padrões do plugin são distintos dos mapas definidos nesta configuração.
 
 ## LSP
 
@@ -38,7 +38,7 @@
 | `<Tab>` / `<S-Tab>` | Explorer / picker | Alternar seleção e avançar / retroceder |
 | `u` / `P` | Explorer | Atualizar árvore / alternar preview |
 | `H` / `I` / `Z` | Explorer | Alternar ocultos / ignorados / fechar diretórios |
-| `.` / `<C-c>` / `<C-t>` | Explorer | Definir diretório da aba / definir diretório da aba / abrir terminal no diretório |
+| `.` / `<C-c>` | Explorer | Focar o diretório atual / definir diretório da aba |
 | `<leader>/` | Explorer | Buscar texto no diretório |
 | `]g` / `[g` | Explorer | Próximo / anterior item com mudança Git |
 | `]d` / `[d`, `]e` / `[e`, `]w` / `[w` | Explorer | Próximo/anterior diagnóstico, erro ou aviso |
@@ -112,7 +112,7 @@
 |---|---|---|
 | `<leader>qs` / `<leader>ql` / `<leader>qd` | `n` | Restaurar sessão do diretório atual / última sessão / apagar sessão atual e desativar salvamento automático |
 | `:NixvimThemePicker` | Comando | Abrir seletor de temas |
-| `:map` / `:nmap` / `:imap` | Comandos | Listar mapas / mapas normais / inserção / terminal |
+| `:map` / `:nmap` / `:imap` | Comandos | Listar mapas / mapas normais / inserção |
 | `:verbose nmap <leader>ff` | Comando | Mostrar mapa e origem; troque modo e tecla conforme necessário |
 | `:Telescope keymaps` | Comando | Pesquisar mapas no Telescope |
 | `\` e aguardar | `n`, Which-Key | Abrir menu de mapas após atraso padrão |
