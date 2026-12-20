@@ -290,8 +290,13 @@
             end)()
           '';
 
-          picker.sources.explorer.win.list.keys.U = "explorer_undo";
-          picker.sources.explorer.win.list.keys."<C-t>" = "";
+          picker.sources.explorer.win.input.keys."<Esc>" = false;
+          picker.sources.explorer.win.list.keys = {
+            U = "explorer_undo";
+            "<C-t>" = false;
+            "<Esc>" = false;
+          };
+          picker.sources.explorer.win.preview.keys."<Esc>" = false;
 
           explorer = {
             enabled = true;
