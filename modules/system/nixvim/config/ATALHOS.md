@@ -94,15 +94,6 @@
 | `<C-s>` / `<C-v>` | Janela Trouble | Abrir item em split horizontal / vertical |
 | `dd` / `d` | Janela Trouble (`d` em visual) | Remover item / remover seleção da lista |
 
-## Execução e terminal
-
-| Atalho | Modo/contexto | Ação |
-|---|---|---|
-| `<leader>rr` | `n` | Executar arquivo: C/C++ compila; Cargo executa `cargo run` no projeto; Rust sem Cargo compila com `rustc`; Lua executa diretamente |
-| `<leader>tt` | `n` | Alternar painel ToggleTerm horizontal |
-| `<leader>tt` | `t`, terminal integrado | Fechar painel |
-| `<Esc>` | `t`, terminal integrado | Sair do modo de entrada do terminal |
-
 ## Depuração
 
 | Atalho | Modo/contexto | Ação |
@@ -120,9 +111,8 @@
 | Atalho/comando | Modo/contexto | Ação |
 |---|---|---|
 | `<leader>qs` / `<leader>ql` / `<leader>qd` | `n` | Restaurar sessão do diretório atual / última sessão / apagar sessão atual e desativar salvamento automático |
-| `:RunCurrentFile` | Comando | Mesmo que `<leader>rr` |
 | `:NixvimThemePicker` | Comando | Abrir seletor de temas |
-| `:map` / `:nmap` / `:imap` / `:tmap` | Comandos | Listar mapas / mapas normais / inserção / terminal |
+| `:map` / `:nmap` / `:imap` | Comandos | Listar mapas / mapas normais / inserção / terminal |
 | `:verbose nmap <leader>ff` | Comando | Mostrar mapa e origem; troque modo e tecla conforme necessário |
 | `:Telescope keymaps` | Comando | Pesquisar mapas no Telescope |
 | `\` e aguardar | `n`, Which-Key | Abrir menu de mapas após atraso padrão |
