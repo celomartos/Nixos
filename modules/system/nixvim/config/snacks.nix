@@ -6,7 +6,7 @@
 
 {
   config = lib.mkIf config.userSettings.nixvim.enable {
-    # Snacks: dashboard, picker, Explorer and trash history.
+    # Snacks: dashboard, picker and Explorer.
     programs.nixvim.plugins = {
       snacks = {
         enable = true;
