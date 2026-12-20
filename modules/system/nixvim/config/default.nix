@@ -7,7 +7,6 @@
     ./lsp.nix
     ./snacks.nix
     ./git.nix
-    ./debug.nix
     ./completion.nix
     ./plugins.nix
     ./runtime.nix

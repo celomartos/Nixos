@@ -94,18 +94,6 @@
 | `<C-s>` / `<C-v>` | Janela Trouble | Abrir item em split horizontal / vertical |
 | `dd` / `d` | Janela Trouble (`d` em visual) | Remover item / remover seleção da lista |
 
-## Depuração
-
-| Atalho | Modo/contexto | Ação |
-|---|---|---|
-| `<leader>dc` / `<leader>db` | `n` | Iniciar/continuar / alternar breakpoint |
-| `<leader>dB` | `n` | Definir breakpoint condicional; solicita condição |
-| `<leader>dn` / `<leader>di` / `<leader>do` | `n` | Step over / into / out |
-| `<leader>dq` | `n` | Encerrar depuração e fechar painel DAP UI |
-| `<leader>du` | `n` | Alternar painel DAP UI |
-| `<leader>de` | `n`, `v` | Avaliar expressão sob o cursor / seleção |
-| `<leader>dh` / `<leader>ds` | `n` | Inspecionar variável / mostrar escopos |
-
 ## Sessões e comandos
 
 | Atalho/comando | Modo/contexto | Ação |

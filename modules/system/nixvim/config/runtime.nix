@@ -16,45 +16,6 @@
           command = "checktime",
         })
 
-        -- Open the debugger panel when a session starts and close it when the session ends.
-        local dap = require("dap")
-        local dapui = require("dapui")
-
-        local function close_debugger()
-          dapui.close()
-        end
-
-        dap.listeners.after.event_initialized["dapui_config"] = function()
-          dapui.open()
-        end
-        dap.listeners.before.event_terminated["dapui_config"] = close_debugger
-        dap.listeners.before.event_exited["dapui_config"] = close_debugger
-        dap.listeners.before.disconnect["dapui_config"] = close_debugger
-
-        vim.keymap.set("n", "<leader>dc", dap.continue, { desc = "Start or continue debugging" })
-        vim.keymap.set("n", "<leader>db", dap.toggle_breakpoint, { desc = "Toggle breakpoint" })
-        vim.keymap.set("n", "<leader>dB", function()
-          dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
-        end, { desc = "Set conditional breakpoint" })
-        vim.keymap.set("n", "<leader>dn", dap.step_over, { desc = "Step over" })
-        vim.keymap.set("n", "<leader>di", dap.step_into, { desc = "Step into" })
-        vim.keymap.set("n", "<leader>do", dap.step_out, { desc = "Step out" })
-        vim.keymap.set("n", "<leader>dq", function()
-          dap.terminate()
-          close_debugger()
-        end, { desc = "Stop debugging" })
-        vim.keymap.set("n", "<leader>du", dapui.toggle, { desc = "Toggle debugger panel" })
-        vim.keymap.set({ "n", "v" }, "<leader>de", function()
-          dapui.eval()
-        end, { desc = "Evaluate expression under cursor" })
-        vim.keymap.set("n", "<leader>dh", function()
-          require("dap.ui.widgets").hover()
-        end, { desc = "Inspect variable under cursor" })
-        vim.keymap.set("n", "<leader>ds", function()
-          local widgets = require("dap.ui.widgets")
-          widgets.centered_float(widgets.scopes)
-        end, { desc = "Inspect variables and scopes" })
-
         -- Add parentheses after accepting a function or method completion.
         local cmp_autopairs = require("nvim-autopairs.completion.cmp")
         require("cmp").event:on("confirm_done", cmp_autopairs.on_confirm_done())
@@ -303,10 +264,6 @@
           desc = "Close UI and special buffers before saving session",
           callback = function()
             pcall(function()
-              local ok_dapui, dapui = pcall(require, "dapui")
-              if ok_dapui then
-                dapui.close()
-              end
               local ok_trouble, trouble = pcall(require, "trouble")
               if ok_trouble and trouble.is_open() then
                 trouble.close()
