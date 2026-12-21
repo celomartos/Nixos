@@ -114,4 +114,5 @@ hosts/nixos/configuration.nix
 
 Its current value is `26.05`.
 
-Do not change this value during ordinary system upgrades. It represents the compatibility baseline for stateful NixOS defaults, not the currently installed NixOS version.
+Do not change this value during ordinary system upgrades. It represents the compatibility baseline for stateful NixOS defaults, not the currently
+installed NixOS version.

@@ -13,9 +13,12 @@
           win = {
             col = -1;
             width.max = 55;
-            padding = [ 0 1 ];
+            padding = [
+              0
+              1
+            ];
           };
-          plugins.presets.z = false;
+          plugins.presets.z = true;
         };
       };
 

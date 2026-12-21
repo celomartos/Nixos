@@ -6,6 +6,7 @@ in
 
 {
   services.desktopManager.gnome.enable = true;
+  services.power-profiles-daemon.enable = false;
 
   services.gnome.core-apps.enable = false;
   services.gnome.core-developer-tools.enable = false;

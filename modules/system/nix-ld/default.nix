@@ -9,10 +9,13 @@ let
     gst-plugins-ugly
     gst-libav
   ];
+
+  gstPluginPath = lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gstreamerPackages;
 in
 {
   programs.nix-ld = {
     enable = true;
+
     libraries =
       with pkgs;
       [
@@ -47,10 +50,9 @@ in
       ++ gstreamerPackages;
   };
 
-  environment.variables = {
-    GST_PLUGIN_SYSTEM_PATH_1_0 = lib.makeSearchPath "lib/gstreamer-1.0" (
-      map lib.getLib gstreamerPackages
-    );
-  };
+  environment.sessionVariables = {
+    GST_PLUGIN_SYSTEM_PATH_1_0 = gstPluginPath;
 
+    GST_PLUGIN_SCANNER = "${pkgs.gst_all_1.gstreamer}/libexec/gstreamer-1.0/gst-plugin-scanner";
+  };
 }
