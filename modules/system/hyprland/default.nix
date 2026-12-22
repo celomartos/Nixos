@@ -429,16 +429,24 @@ let
       blur = true;
       ignore_alpha = 0.5;
     }
+
+    {
+      match.namespace = "^rofi$";
+      animation = "fade";
+    }
+
     {
       name = "hyprshot-no-animation";
       match.namespace = "^hyprpicker$";
       no_anim = true;
     }
+
     {
       name = "linux-wallpaperengine-fade";
       match.namespace = "^linux-wallpaperengine$";
       animation = "popin 80%";
     }
+
     {
       name = "linux-wallpaperengine-fade";
       match.namespace = "^linux-wallpaperengine$";
