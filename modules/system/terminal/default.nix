@@ -49,7 +49,7 @@ in
         enable_audio_bell no
 
         font_family MonaspiceNe Nerd Font Mono
-        font_size 12
+        font_size 14
         background #000000
         background_opacity 0.7
         background_blur 1

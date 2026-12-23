@@ -62,7 +62,7 @@ let
         gaps_out = 25;
         border_size = 1;
         col = {
-          active_border = "rgba(ffffffff)";
+          active_border = "rgba(9e9e9e9e)";
           inactive_border = "rgba(00000000)";
         };
         resize_on_border = false;
