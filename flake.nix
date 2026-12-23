@@ -30,6 +30,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Monochrome Vim colorscheme (pinned to its latest upstream commit).
+    vimMonotonic = {
+      url = "github:treycucco/vim-monotonic/971639d53641aa60cc2da81ffa790a8aab443d2c";
+      flake = false;
+    };
+
     # Additional NixOS modules.
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
@@ -53,12 +59,18 @@
       nix-flatpak,
       lanzaboote,
       chaotic,
+      vimMonotonic,
       ...
     }:
     {
       # Main NixOS system configuration.
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+
+        # Make the pinned colorscheme source available to NixOS modules.
+        specialArgs = {
+          inherit vimMonotonic;
+        };
 
         # Compose the system and external modules.
         modules = [
