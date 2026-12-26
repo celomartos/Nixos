@@ -33,7 +33,7 @@ in
         monotonic
         monochrome
       ];
-      colorscheme = "quiet";
+      colorscheme = "monochrome";
 
       globals.mapleader = " ";
 
