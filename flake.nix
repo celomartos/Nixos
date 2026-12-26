@@ -36,6 +36,12 @@
       flake = false;
     };
 
+    # Monochrome Neovim colorscheme.
+    vimMonochrome = {
+      url = "github:kdheepak/monochrome.nvim/2de78d9688ea4a177bcd9be554ab9192337d35ff";
+      flake = false;
+    };
+
     # Additional NixOS modules.
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
@@ -60,6 +66,7 @@
       lanzaboote,
       chaotic,
       vimMonotonic,
+      vimMonochrome,
       ...
     }:
     {
@@ -67,9 +74,9 @@
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
 
-        # Make the pinned colorscheme source available to NixOS modules.
+        # Make the pinned colorscheme sources available to NixOS modules.
         specialArgs = {
-          inherit vimMonotonic;
+          inherit vimMonotonic vimMonochrome;
         };
 
         # Compose the system and external modules.
