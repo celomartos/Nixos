@@ -239,7 +239,8 @@
         "lanzaboote": "lanzaboote",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_3",
-        "nixvim": "nixvim"
+        "nixvim": "nixvim",
+        "vimMonotonic": "vimMonotonic"
       }
     },
     "rust-overlay": {
@@ -277,6 +278,23 @@
         "owner": "nix-systems",
         "ref": "future-26.11",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "vimMonotonic": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1564175006,
+        "narHash": "sha256-+UAETMc1ggDylKKKWBdtiJL9TSNecdVN6zDHgAMgdeQ=",
+        "owner": "treycucco",
+        "repo": "vim-monotonic",
+        "rev": "971639d53641aa60cc2da81ffa790a8aab443d2c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "treycucco",
+        "repo": "vim-monotonic",
+        "rev": "971639d53641aa60cc2da81ffa790a8aab443d2c",
         "type": "github"
       }
     }

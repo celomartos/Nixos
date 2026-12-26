@@ -25,7 +25,7 @@ in
         pkgs.vimPlugins.lackluster-nvim
         monotonic
       ];
-      colorscheme = "monotonic";
+      colorscheme = "quiet";
 
       globals.mapleader = " ";
 
