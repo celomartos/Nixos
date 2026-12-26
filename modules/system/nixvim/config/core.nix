@@ -3,6 +3,7 @@
   lib,
   pkgs,
   vimMonotonic,
+  vimMonochrome,
   ...
 }:
 
@@ -12,6 +13,12 @@ let
     version = "0-unstable-2019-07-26";
     src = vimMonotonic;
   };
+
+  monochrome = pkgs.vimUtils.buildVimPlugin {
+    pname = "monochrome-nvim";
+    version = "0-unstable-2021-07-14";
+    src = vimMonochrome;
+  };
 in
 {
   config = lib.mkIf config.userSettings.nixvim.enable {
@@ -20,10 +27,11 @@ in
       defaultEditor = true;
       nixpkgs.source = pkgs.path;
 
-      # Both monochrome themes are installed; Monotonic is the startup default.
+      # All three monochrome themes are installed; Quiet remains the startup default.
       extraPlugins = [
         pkgs.vimPlugins.lackluster-nvim
         monotonic
+        monochrome
       ];
       colorscheme = "quiet";
 
