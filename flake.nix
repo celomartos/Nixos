@@ -5,7 +5,6 @@
   # FLAKE SETTINGS
   # ============================================================================
 
-  # Binary caches used when operating through this flake.
   nixConfig = {
     extra-substituters = [
       "https://nixpkgs.cachix.org"
@@ -22,15 +21,16 @@
   # ============================================================================
 
   inputs = {
-    # Package channels used by the system.
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    # Neovim configuration module.
+    # Stable package channel.
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+    # Neovim configuration.
     nixvim = {
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Monochrome Vim colorscheme (pinned to its latest upstream commit).
+    # Monochrome Vim colorscheme.
     vimMonotonic = {
       url = "github:treycucco/vim-monotonic/971639d53641aa60cc2da81ffa790a8aab443d2c";
       flake = false;
@@ -42,15 +42,17 @@
       flake = false;
     };
 
-    # Additional NixOS modules.
+    # Chaotic Nyx packages and overlay.
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
+    # Secure Boot.
     lanzaboote = {
       url = "github:nix-community/lanzaboote";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Flatpak management.
     nix-flatpak.url = "github:gmodena/nix-flatpak";
-
   };
 
   # ============================================================================
@@ -70,26 +72,27 @@
       ...
     }:
     {
-      # Main NixOS system configuration.
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
 
-        # Make the pinned colorscheme sources available to NixOS modules.
         specialArgs = {
           inherit vimMonotonic vimMonochrome;
         };
 
-        # Compose the system and external modules.
         modules = [
           ./hosts/nixos
 
-          # Nixvim is configured as a NixOS module and installed system-wide.
+          # Nixvim.
           nixvim.nixosModules.nixvim
 
-          # External modules
+          # External modules.
           nix-flatpak.nixosModules.nix-flatpak
           lanzaboote.nixosModules.lanzaboote
-          chaotic.nixosModules.default
+
+          # Chaotic Nyx (NixOS Stable).
+          chaotic.nixosModules.nyx-cache
+          chaotic.nixosModules.nyx-overlay
+          chaotic.nixosModules.nyx-registry
         ];
       };
     };
